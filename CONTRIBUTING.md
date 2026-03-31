@@ -1,6 +1,6 @@
-# Contributing to KIIT Events Hub
+# Contributing to KIIT Events 
 
-First off, thank you for considering contributing to KIIT Events Hub! It's people like you that make this platform a great tool for the community.
+First off, thank you for considering contributing to KIIT Events It's people like you that make this platform a great tool for the community.
 
 ## How Can I Contribute?
 
