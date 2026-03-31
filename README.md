@@ -4,7 +4,7 @@ A premium, all-in-one platform designed to revolutionize how students interact w
 
 ### 🌐 [Live Website](https://kiitevents.vercel.app/)
 
-![KIIT Events Banner](hero-bg.jpg)
+![KIIT Events Banner](<website .png>)
 
 ---
 
