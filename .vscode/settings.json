@@ -1,0 +1,9 @@
+{
+    "liveServer.settings.port": 5503,
+    "deno.enable": true,
+    "deno.enablePaths": [
+        "supabase-backend/supabase/functions"
+    ],
+    "deno.importMap": "supabase-backend/supabase/functions/deno.json",
+    "workbench.browser.enableChatTools": false
+}

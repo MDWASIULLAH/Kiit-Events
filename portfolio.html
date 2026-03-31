@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Event Portfolio | KIIT Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#1e40af",
+                        "dark-bg": "#020617",
+                        "deep-blue": "#0f172a",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Poppins", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <script type="module" src="./supabase.js"></script>
+    <style>
+        .glass-panel { background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(16px); }
+        .glow-text { text-shadow: 0 0 10px currentColor; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-300 min-h-screen custom-scrollbar relative overflow-x-hidden">
+    <!-- Gradient Background -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-900/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingOverlay" class="fixed inset-0 z-50 bg-[#020617] flex flex-col items-center justify-center transition-opacity duration-300">
+        <div class="w-16 h-16 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin mb-4"></div>
+        <div class="text-white font-black tracking-widest uppercase text-sm animate-pulse">Loading Portfolio...</div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 py-12 md:py-20 hidden" id="portfolioContent">
+        
+        <!-- Header Profile Section -->
+        <div class="glass-panel border border-white/10 rounded-[2.5rem] p-8 md:p-12 mb-10 flex flex-col md:flex-row items-center md:items-start gap-8 relative overflow-hidden text-center md:text-left shadow-2xl">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/4"></div>
+            
+            <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-800 border-4 border-white/10 flex items-center justify-center text-4xl font-black text-white shrink-0 shadow-[0_0_30px_rgba(59,130,246,0.2)] overflow-hidden" id="userAvatar">
+                <span id="userInitial">U</span>
+            </div>
+            
+            <div class="flex-1 mt-2">
+                <div class="text-xs text-primary font-black uppercase tracking-[0.3em] mb-2">Student Digital Portfolio</div>
+                <h1 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-2" id="userName">Student Name</h1>
+                <p class="text-slate-400 font-medium mb-6 max-w-lg mx-auto md:mx-0" id="userEmail">Loading...</p>
+                
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                        <span class="material-icons-round text-sm">stars</span>
+                        <span class="text-sm font-bold uppercase tracking-widest"><span id="userXp">0</span> XP Earned</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
+                        <span class="material-icons-round text-sm">military_tech</span>
+                        <span class="text-sm font-bold uppercase tracking-widest"><span id="userRank">Elite</span> Tier</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Button -->
+            <button onclick="sharePortfolio()" class="absolute top-6 right-6 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-all group">
+                <span class="material-icons-round group-hover:scale-110 transition-transform">share</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <!-- Left Column: Stats & Skills -->
+            <div class="space-y-10">
+                <!-- Stats Overview -->
+                <div class="glass-panel border border-white/10 rounded-[2rem] p-8">
+                    <h3 class="text-xl font-black text-white mb-6 uppercase tracking-widest">Impact Stats</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center pb-4 border-b border-white/5">
+                            <span class="text-slate-400 font-medium">Events Attended</span>
+                            <span class="text-2xl font-black text-white" id="statAttended">0</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-4 border-b border-white/5">
+                            <span class="text-slate-400 font-medium">Events Registered</span>
+                            <span class="text-2xl font-black text-white" id="statRegistered">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400 font-medium">Certificates Earned</span>
+                            <span class="text-2xl font-black text-emerald-400 glow-text" id="statCertificates">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Skills Tracker (Mocked dynamically based on events) -->
+                <div class="glass-panel border border-white/10 rounded-[2rem] p-8">
+                    <h3 class="text-xl font-black text-white mb-6 uppercase tracking-widest text-emerald-400">Verified Skills</h3>
+                    <div class="flex flex-wrap gap-2 animate-pulse" id="skillsContainer">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-widest border border-emerald-500/20">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Timeline & Certificates -->
+            <div class="lg:col-span-2 space-y-10">
+                
+                <!-- Event Timeline -->
+                <div class="glass-panel border border-white/10 rounded-[2.5rem] p-8 md:p-10">
+                    <div class="flex items-center justify-between mb-10">
+                        <h3 class="text-2xl font-black text-white uppercase tracking-widest">Attendance Record</h3>
+                        <div class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-slate-400 tracking-widest uppercase">Verified by KIIT</div>
+                    </div>
+                    
+                    <div class="space-y-8 relative before:absolute before:inset-y-0 before:left-[19px] before:w-0.5 before:bg-white/5" id="timelineContainer">
+                        <!-- Populated by JS -->
+                        <div class="text-slate-500 text-center py-10 font-medium">Loading records...</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="mt-16 text-center">
+            <a href="index.html" class="inline-flex items-center gap-2 text-slate-500 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest">
+                <span class="material-icons-round text-base">arrow_back</span> Return to Hub
+            </a>
+        </div>
+    </div>
+
+    <!-- Script Block -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/+esm';
+        const supabaseUrl = window.ENV?.SUPABASE_URL || 'YOUR_SUPABASE_URL';
+        const supabaseKey = window.ENV?.SUPABASE_KEY || 'YOUR_SUPABASE_KEY';
+        
+        let client;
+        try {
+            if (window.supabase) {
+                client = window.supabase;
+            } else if (window.ENV && window.ENV.SUPABASE_URL) {
+                client = createClient(window.ENV.SUPABASE_URL, window.ENV.SUPABASE_KEY);
+            } else {
+                 throw new Error("Supabase context not found");
+            }
+        } catch(e) {
+            console.warn("Using fallback script extraction");
+        }
+
+        // --- Extractor Logic if needed ---
+        async function fetchPortfolioData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let uid = urlParams.get('id');
+
+            // If no ID is provided, try to show the logged-in user's portfolio.
+            if (!uid && client) {
+                 const { data: { session } } = await client.auth.getSession();
+                 if (session) uid = session.user.id;
+            }
+
+            if (!uid) {
+                document.getElementById('loadingOverlay').innerHTML = `<div class="text-red-400 font-bold uppercase tracking-widest text-xl">User Not Found</div><a href="index.html" class="mt-4 text-white hover:underline">Go Home</a>`;
+                return;
+            }
+
+            try {
+                // Fetch User Profile
+                const { data: user, error: userError } = await client
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', uid)
+                    .single();
+
+                if (userError || !user) throw new Error("User not found");
+
+                // Fetch Registrations and Events
+                const { data: regs, error: regError } = await client
+                    .from('event_registrations')
+                    .select('*, events(*)')
+                    .eq('user_id', uid)
+                    .order('created_at', { ascending: false });
+
+                if (regError) throw regError;
+
+                renderPortfolio(user, regs || []);
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loadingOverlay').innerHTML = `<div class="text-red-400 font-bold uppercase tracking-widest text-xl">Error loading portfolio</div>`;
+            }
+        }
+
+        function renderPortfolio(user, registrations) {
+            // Demographics
+            document.getElementById('userName').textContent = user.full_name || 'Unknown User';
+            
+            // Generate initials
+            const nameParts = (user.full_name || 'U').split(' ');
+            let initials = nameParts[0].charAt(0);
+            if(nameParts.length > 1) initials += nameParts[nameParts.length - 1].charAt(0);
+            document.getElementById('userInitial').textContent = initials.toUpperCase();
+            
+            document.getElementById('userEmail').textContent = user.email || 'No email provided';
+
+            // Stats
+            const attended = registrations.filter(r => r.status === 'attended');
+            const totalRegs = registrations.length;
+            const xp = attended.length * 50; // 50 XP per verified attendance
+
+            document.getElementById('statAttended').textContent = attended.length;
+            document.getElementById('statRegistered').textContent = totalRegs;
+            document.getElementById('statCertificates').textContent = attended.length; // 1 cert per attended
+            document.getElementById('userXp').textContent = xp;
+
+            let tier = 'Standard';
+            if(xp > 500) tier = 'Legendary';
+            else if(xp > 200) tier = 'Elite';
+            else if(xp > 100) tier = 'Pro';
+            
+            document.getElementById('userRank').textContent = tier;
+
+            // Skills parsing from events (Mock extraction)
+            const categories = new Set();
+            attended.forEach(r => {
+                if (r.events?.category) categories.add(r.events.category);
+            });
+            
+            const skillsContainer = document.getElementById('skillsContainer');
+            skillsContainer.classList.remove('animate-pulse');
+            if (categories.size > 0) {
+                skillsContainer.innerHTML = Array.from(categories).map(c => 
+                    `<span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-black uppercase tracking-[0.2em] border border-emerald-500/20">${c}</span>`
+                ).join('');
+            } else {
+                skillsContainer.innerHTML = `<span class="text-slate-500 text-xs font-medium italic">Attend events to unlock verified skills.</span>`;
+            }
+
+            // Timeline Rendering
+            const timeline = document.getElementById('timelineContainer');
+            if (registrations.length === 0) {
+                timeline.innerHTML = `<div class="text-slate-500 text-center py-10 font-bold uppercase tracking-widest text-sm">No event history found</div>`;
+            } else {
+                timeline.innerHTML = registrations.map(reg => {
+                    const ev = reg.events;
+                    if(!ev) return '';
+                    
+                    const isAttended = reg.status === 'attended';
+                    const iconColor = isAttended ? 'text-emerald-400' : 'text-primary';
+                    const iconBg = isAttended ? 'bg-emerald-500/20' : 'bg-primary/20';
+                    const icon = isAttended ? 'verified' : 'how_to_reg';
+                    const dateRaw = new Date(ev.date || ev.start_date || reg.created_at);
+                    
+                    const month = dateRaw.toLocaleString('default', { month: 'short' });
+                    const day = dateRaw.getDate();
+                    const year = dateRaw.getFullYear();
+
+                    return `
+                    <div class="relative pl-12 group">
+                        <div class="absolute left-0 top-1 w-10 h-10 rounded-full ${iconBg} border border-white/10 flex items-center justify-center ${iconColor} shadow-lg z-10 group-hover:scale-110 transition-transform">
+                            <span class="material-icons-round text-lg">${icon}</span>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl border border-white/5 group-hover:bg-white/[0.05] transition-all">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
+                                <h4 class="text-lg font-bold text-white leading-tight">${ev.title}</h4>
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest shrink-0">${month} ${day}, ${year}</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="px-2.5 py-1 rounded-md bg-white/5 text-[10px] font-black uppercase tracking-widest ${isAttended ? 'text-emerald-400 border border-emerald-500/30' : 'text-blue-400 border border-blue-500/30'}">${isAttended ? 'Attended' : 'Registered'}</span>
+                                ${isAttended ? `<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">+50 XP</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // Reveal
+            document.getElementById('loadingOverlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                document.getElementById('portfolioContent').classList.remove('hidden');
+            }, 300);
+        }
+
+        window.sharePortfolio = () => {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My KIIT Events Portfolio',
+                    text: 'Check out my verified event attendance and XP on KIIT Events!',
+                    url: url
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(url);
+                alert("Portfolio link copied to clipboard!");
+            }
+        };
+
+        // Extract Supabase context safely if it wasn't available directly
+        document.addEventListener('DOMContentLoaded', () => {
+            // A bit of a hack to get the supabase instance from the main app if it exists globally
+            setTimeout(() => {
+                if(!client && window.supabase) client = window.supabase;
+                fetchPortfolioData();
+            }, 500);
+        });
+
+    </script>
+</body>
+</html>

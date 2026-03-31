@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About KIIT Events - About Us</title>
+<!-- BEGIN: External Scripts -->
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Three.js for 3D Particle Background -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Font Awesome for Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- END: External Scripts -->
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #e5e7eb;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .text-outline {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+      color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 4px;
+      background: #0ea5e9;
+      margin-bottom: 2rem;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1.5rem;
+    }
+
+    .quote-border {
+      border-left: 2px solid #0ea5e9;
+      padding-left: 1.5rem;
+    }
+  </style>
+<style data-purpose="canvas-container-styling">
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+    }
+    
+    /* Ensure content is readable */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="antialiased">
+<!-- BEGIN: 3D Background Container -->
+<div data-purpose="threejs-background" id="canvas-container"></div>
+<!-- END: 3D Background Container -->
+<main class="max-w-4xl mx-auto px-6 py-12">
+<!-- BEGIN: Top Navigation Back -->
+<div class="mb-12">
+  <button onclick="history.back()" class="group transition-all hover:scale-105 active:scale-95">
+    <img src="assets/back-btn.png" alt="Back" class="h-12 w-auto drop-shadow-lg">
+  </button>
+</div>
+<!-- END: Top Navigation Back -->
+<!-- BEGIN: Header Section -->
+<section class="relative mb-20" data-purpose="about-header">
+<div class="absolute -left-12 top-20 hidden md:block">
+<h2 class="text-outline text-7xl font-bold rotate-90 origin-left opacity-40 leading-none">KIIT EVENTS</h2>
+</div>
+<div class="md:pl-16">
+<h1 class="text-5xl md:text-6xl font-extrabold mb-8 tracking-tight">
+          ABOUT <span class="text-gray-400">KIIT</span><br/>EVENTS
+        </h1>
+<div class="space-y-6 text-gray-300 text-lg leading-relaxed max-w-2xl">
+<p>
+            KIIT Events is a student-driven digital initiative designed to centralize and simplify access to all official college events within KIIT. Built by students, for students, this platform addresses a common challenge — the lack of structured, accessible information about campus events.
+          </p>
+<p>
+            From technical workshops and cultural festivals to sports competitions and society-led programs, KIIT Events serves as a <span class="text-white font-semibold">unified hub</span> where students can explore detailed event information, schedules, venues, and registration links in one organized space.
+          </p>
+<div class="quote-border italic text-gray-400 py-2">
+            The platform not only enhances student awareness and participation but also supports event organizers by reducing dependency on scattered promotions and word-of-mouth communication.
+          </div>
+</div>
+</div>
+</section>
+<!-- END: Header Section -->
+<!-- BEGIN: About KIIT Section -->
+<section class="mb-24" data-purpose="about-kiit">
+<h2 class="text-4xl font-bold mb-4">About KIIT</h2>
+<div class="section-divider"></div>
+<div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+<p>
+          Kalinga Institute of Industrial Technology (KIIT), established in 1992-93 by <span class="italic text-sky-400">Dr. Achyuta Samanta</span>, has grown from a modest educational initiative into one of India's leading multidisciplinary universities. Located in Bhubaneswar, Odisha, KIIT was granted Deemed-to-be-University status in 2004 and has since earned national and international recognition for excellence in education, research, and innovation.
+        </p>
+<p>
+          KIIT offers a wide range of programs across engineering, management, law, medical sciences, biotechnology, liberal arts, and more. With students from across India and over 60 countries, the university fosters a diverse, inclusive, and globally connected academic environment.
+        </p>
+<p>
+          Beyond academics, KIIT emphasizes holistic development through sports, cultural engagement, entrepreneurship, and social responsibility. With world-class infrastructure, research facilities, and industry collaborations, KIIT continues to empower students to become innovators, leaders, and changemakers of the future.
+        </p>
+</div>
+</section>
+<!-- END: About KIIT Section -->
+<!-- BEGIN: Founder Profile Card -->
+<section class="mb-16 flex flex-col items-center text-center" data-purpose="founder-card">
+<div class="relative w-80 h-80 mb-6 overflow-hidden rounded-2xl grayscale hover:grayscale-0 transition-all duration-500">
+<img alt="Dr. Achyuta Samanta" class="w-full h-full object-cover" src="founder.jpg"/>
+</div>
+<h3 class="text-2xl font-bold uppercase tracking-widest">Dr. Achyuta<br/>Samanta</h3>
+<div class="flex gap-4 mt-4 text-gray-400 text-lg">
+<a class="hover:text-sky-400" href="https://achyutasamanta.com/"><i class="fab fa-dribbble"></i></a>
+<a class="hover:text-sky-400" href="https://x.com/achyuta_samanta?lang=en"><i class="fab fa-twitter"></i></a>
+<a class="hover:text-sky-400" href="https://www.instagram.com/dr.achyutasamanta/?hl=en"><i class="fab fa-instagram"></i></a>
+<a class="hover:text-sky-400" href="https://www.linkedin.com/in/achyutasamanta/?originalSubdomain=in"><i class="fab fa-linkedin-in"></i></a>
+<a class="hover:text-sky-400" href="https://www.facebook.com/AchyutaSamanta/"><i class="fab fa-facebook-f"></i></a>
+</div>
+</section>
+<!-- END: Founder Profile Card -->
+<!-- BEGIN: Founder Story Section -->
+<section class="mb-24" data-purpose="founder-story">
+<h2 class="text-4xl font-bold mb-2">About the Founder</h2>
+<h3 class="text-2xl font-semibold text-sky-500 mb-6">Dr. Achyuta Samanta</h3>
+<div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+<p>
+          Dr. Achyuta Samanta is an educationist, social reformer, and the founder of KIIT and KISS (Kalinga Institute of Social Sciences). Born in a small village in Odisha, he faced significant financial hardships in his early life. Despite these challenges, his determination and commitment to education led him to establish KIIT in 1992 with limited resources but an extraordinary vision.
+        </p>
+<p>
+          Under his leadership, KIIT has become one of India's premier educational institutions. In addition, he founded KISS, a globally recognized institution dedicated to providing free education, accommodation, and vocational training to thousands of underprivileged tribal children.
+        </p>
+<p>
+          Dr. Samanta's work extends beyond education into social development, rural empowerment, and community upliftment. His contributions have earned him numerous national and international honors. His vision remains centered on making quality education accessible, inclusive, and transformative.
+        </p>
+</div>
+</section>
+<!-- END: Founder Story Section -->
+<!-- BEGIN: Project Founders Section -->
+<section class="mb-24" data-purpose="project-founders">
+<h2 class="text-3xl font-bold text-center mb-4">Founders of KIIT Events</h2>
+<div class="section-divider mx-auto"></div>
+<div class="grid md:grid-cols-2 gap-8 mt-12">
+<!-- MD Wasiullah Card -->
+<div class="glass-card p-8 flex flex-col items-center text-center">
+<div class="w-40 h-40 rounded-full border-2 border-gray-700 p-2 mb-6">
+<div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center text-gray-500 overflow-hidden">
+<img alt="MD Wasiullah" class="w-full h-full object-cover" src="wasiimmage.jpeg"/>
+</div>
+</div>
+<h4 class="text-xl font-bold uppercase tracking-tight">MD WASIULLAH</h4>
+<p class="text-sky-500 text-xs font-bold mb-4 tracking-widest">FOUNDER - KIIT EVENTS</p>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">
+            MD Wasiullah is a Founder of KIIT Events and has been deeply involved in building and shaping the platform. He contributes to system development, feature implementation, and the overall technical vision of the project.
+          </p>
+<div class="flex gap-4 text-gray-400">
+<a class="hover:text-white" href="https://www.linkedin.com/in/md-wasiullah-497209257/"><i class="fab fa-linkedin-in"></i></a>
+<a class="hover:text-white" href="https://www.instagram.com/_iam_wasi"><i class="fab fa-github"></i></a>
+<a class="hover:text-white" href="mailto:mdwasiullah445@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</div>
+<!-- Aarush Sharma Card -->
+<div class="glass-card p-8 flex flex-col items-center text-center">
+<div class="w-40 h-40 rounded-full border-2 border-gray-700 p-2 mb-6">
+<div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center text-gray-500 overflow-hidden">
+<img alt="Aarush Sharma" class="w-full h-full object-cover" src="aarush.jpeg"/>
+</div>
+</div>
+<h4 class="text-xl font-bold uppercase tracking-tight">AARUSH SHARMA</h4>
+<p class="text-sky-500 text-xs font-bold mb-4 tracking-widest">FOUNDER - KIIT EVENTS</p>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">
+            Aarush Sharma is a Founder of KIIT Events and plays a key role in platform planning, design decisions, and development direction. He is committed to improving usability, structure, and long-term growth of the platform.
+          </p>
+<div class="flex gap-4 text-gray-400">
+<a class="hover:text-white" href="https://www.linkedin.com/in/aarush-sharma-274161384/"><i class="fab fa-linkedin-in"></i></a>
+<a class="hover:text-white" href="https://www.instagram.com/aarush_8318?utm_source=qr&igsh=aThqZ2FqaHRjMnc1"><i class="fab fa-instagram"></i></a>
+<a class="hover:text-white" href="mailto:aarush56kk@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Project Founders Section -->
+
+<!-- BEGIN: Bottom Navigation Back -->
+<div class="mt-20 flex justify-center">
+  <button onclick="history.back()" class="group transition-all hover:scale-105 active:scale-95">
+    <img src="assets/back-btn.png" alt="Back" class="h-12 w-auto drop-shadow-lg">
+  </button>
+</div>
+<!-- END: Bottom Navigation Back -->
+<!-- BEGIN: Footer -->
+<footer class="mt-32 pb-12 text-center" data-purpose="footer">
+<div class="flex items-center justify-center gap-4 text-xs font-bold tracking-widest text-gray-500 uppercase">
+<span>MADE WITH</span>
+<span class="text-red-500"><i class="fas fa-heart"></i></span>
+<span>FOR KIITIANS BY KIITIANS</span>
+</div>
+<p class="mt-4 text-[10px] text-gray-600 tracking-widest uppercase">KIIT EVENTS © 2024</p>
+</footer>
+<!-- END: Footer -->
+</main>
+<!-- BEGIN: Three.js Particles Logic -->
+<script data-purpose="threejs-particles-setup">
+    const container = document.getElementById('canvas-container');
+    let scene, camera, renderer, particles, particleSystem;
+    let mouseX = 0, mouseY = 0;
+    let windowHalfX = window.innerWidth / 2;
+    let windowHalfY = window.innerHeight / 2;
+
+    function init() {
+      // Scene
+      scene = new THREE.Scene();
+
+      // Camera
+      camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 3000);
+      camera.position.z = 1000;
+
+      // Particles Geometry
+      const geometry = new THREE.BufferGeometry();
+      const vertices = [];
+      const particleCount = 1200;
+
+      for (let i = 0; i < particleCount; i++) {
+        const x = Math.random() * 2000 - 1000;
+        const y = Math.random() * 2000 - 1000;
+        const z = Math.random() * 2000 - 1000;
+        vertices.push(x, y, z);
+      }
+
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+
+      // Particle Material
+      const material = new THREE.PointsMaterial({
+        size: 3,
+        color: 0x0ea5e9, // Cyan-ish color to match UI
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true
+      });
+
+      // Particle System
+      particleSystem = new THREE.Points(geometry, material);
+      scene.add(particleSystem);
+
+      // Renderer
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      // Event Listeners
+      document.addEventListener('mousemove', onDocumentMouseMove);
+      window.addEventListener('resize', onWindowResize);
+
+      animate();
+    }
+
+    function onWindowResize() {
+      windowHalfX = window.innerWidth / 2;
+      windowHalfY = window.innerHeight / 2;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onDocumentMouseMove(event) {
+      mouseX = (event.clientX - windowHalfX) * 0.05;
+      mouseY = (event.clientY - windowHalfY) * 0.05;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      render();
+    }
+
+    function render() {
+      // Rotate the whole system slowly
+      particleSystem.rotation.y += 0.001;
+      particleSystem.rotation.x += 0.0005;
+
+      // Parallax effect based on mouse
+      camera.position.x += (mouseX - camera.position.x) * 0.02;
+      camera.position.y += (-mouseY - camera.position.y) * 0.02;
+      camera.lookAt(scene.position);
+
+      renderer.render(scene, camera);
+    }
+
+    // Start
+    init();
+  </script>
+<!-- END: Three.js Particles Logic -->
+</body></html>
